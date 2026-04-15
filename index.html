@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Claude Code Mastery</title>
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="CC Mastery">
+<meta name="theme-color" content="#050608">
+<link rel="manifest" href="manifest.json">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+--bg:#050608;--bg2:#080a10;--bg3:#0c1018;--bg4:#101420;
+--border:#131a2a;--border2:#1a2440;
+--t1:#e8ecf4;--t2:#94a3b8;--t3:#5a6a82;--t4:#3a4a60;
+--blue:#3b82f6;--indigo:#6366f1;--purple:#8b5cf6;--violet:#a78bfa;
+--cyan:#22d3ee;--teal:#14b8a6;--green:#22c55e;--lime:#84cc16;
+--amber:#f59e0b;--orange:#f97316;--red:#ef4444;--pink:#ec4899;
+--grad1:linear-gradient(135deg,#3b82f6,#8b5cf6);
+--grad2:linear-gradient(135deg,#06b6d4,#3b82f6);
+--grad3:linear-gradient(135deg,#8b5cf6,#ec4899);
+}
+html,body{background:var(--bg);color:var(--t1);font-family:'Outfit',sans-serif;overflow-x:hidden;min-height:100vh;min-height:100dvh}
+.O{font-family:'Orbitron',monospace}
+.M{font-family:'JetBrains Mono',monospace}
+::selection{background:#3b82f640;color:#fff}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:#1a2440;border-radius:4px}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{opacity:.6}50%{opacity:1}}
+@keyframes glow{0%,100%{box-shadow:0 0 20px #3b82f610}50%{box-shadow:0 0 40px #3b82f620}}
+@keyframes slideIn{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:translateX(0)}}
+@keyframes scanline{0%{transform:translateY(-100%)}100%{transform:translateY(100%)}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+<script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+<script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.9/babel.min.js"></script>
+<script type="text/babel">
+var useState = React.useState;
+var useEffect = React.useEffect;
+var useCallback = React.useCallback;
+var useRef = React.useRef;
+var useMemo = React.useMemo;
+
+/* ═══════════════════════════════════════════════
+   CONTENT DATA - THE KNOWLEDGE BASE
+   ═══════════════════════════════════════════════ */
+
+var TABS = [
+  {id:'foundation',label:'Foundation',icon:'⬡',color:'#3b82f6'},
+  {id:'architecture',label:'Architecture',icon:'◈',color:'#8b5cf6'},
+  {id:'powertools',label:'Power Tools',icon:'⚡',color:'#22d3ee'},
+  {id:'workflows',label:'Workflows',icon:'⟁',color:'#22c55e'},
+  {id:'mastery',label:'Mastery',icon:'◉',color:'#f59e0b'},
+  {id:'arsenal',label:'Arsenal',icon:'◆',color:'#ec4899'}
+];
+
+var CONTENT = {
+  foundation: [
+    {
+      title: "What is Claude Code?",
+      level: "beginner",
+      tags: ["core","overview"],
+      content: [
+        {type:'text', value:"Claude Code is not just a coding assistant — it's an extensible agentic coding platform that lives in your terminal. Launched Feb 2025, it has evolved into a framework for orchestrating AI agents. It runs in CLI, VS Code, JetBrains, a standalone desktop app, a web app at claude.ai/code, and iOS."},
+        {type:'highlight', value:"Claude Code accounts for roughly 4% of all public GitHub commits as of March 2026, with projections suggesting 20% by year-end. It's the most-used AI coding tool with a 46% 'most loved' rating."},
+        {type:'text', value:"It understands your codebase, executes bash commands, edits files, manages git workflows, runs tests, and orchestrates multi-agent workflows — all through natural language."}
+      ]
+    },
+    {
+      title: "Installation & Setup",
+      level: "beginner",
+      tags: ["setup","install"],
+      content: [
+        {type:'code', lang:'bash', value:"# Install via npm (Node.js 18+ required)\nnpm install -g @anthropic-ai/claude-code\n\n# Or via Homebrew (macOS)\nbrew install claude-code\n\n# Verify installation\nclaude --version\n\n# First launch — authenticate\nclaude\n\n# Update to latest\nclaude update"},
+        {type:'text', value:"On first launch, Claude Code authenticates via your Anthropic account. It needs Node.js 18+ and works on macOS, Linux, and Windows (via WSL or native PowerShell preview)."},
+        {type:'tip', value:"Use 'claude-code@latest' Homebrew cask for bleeding-edge builds. Use 'claude-code' for stable channel."}
+      ]
+    },
+    {
+      title: "CLAUDE.md — Your Persistent Brain",
+      level: "beginner",
+      tags: ["claude.md","config","memory"],
+      content: [
+        {type:'text', value:"CLAUDE.md is a special markdown file Claude reads at the start of every conversation. It's your project's instruction manual. Run /init to generate a starter version, then refine it over time."},
+        {type:'code', lang:'markdown', value:"# Project: VibeCLI\n## Tech Stack\n- TypeScript, LangGraph, Qdrant, MongoDB\n- pnpm for package management\n\n## Code Style\n- ES modules (import/export), never CommonJS\n- Destructure imports when possible\n\n## Workflow\n- Always typecheck after code changes\n- Run single tests, not full suite\n- Never push to main directly\n\n## Architecture\n- See @docs/architecture.md\n- See @README.md for overview"},
+        {type:'warning', value:"Keep CLAUDE.md under 200 lines. There's roughly a 150-200 instruction budget before compliance drops. The system prompt already uses ~50 of those. Every unnecessary line dilutes the ones that matter."},
+        {type:'text', value:"CLAUDE.md locations with inheritance hierarchy:"},
+        {type:'list', value:[
+          "~/.claude/CLAUDE.md — applies to ALL sessions globally",
+          "./CLAUDE.md — project root, shared via git with team",
+          "./CLAUDE.local.md — personal project-specific (gitignore this)",
+          "Parent directories — monorepo root automatically pulled in",
+          "Child directories — pulled on-demand when working in those dirs"
+        ]},
+        {type:'tip', value:"Use @path/to/file syntax to import additional context without bloating the file. Example: @docs/git-workflow.md"}
+      ]
+    },
+    {
+      title: "Boris Cherny's 100-Line Philosophy",
+      level: "intermediate",
+      tags: ["claude.md","best-practices","creator"],
+      content: [
+        {type:'text', value:"Boris Cherny, Staff Engineer at Anthropic and creator of Claude Code, uses only ~100 lines in his CLAUDE.md. Every line earns its place because it solved a real problem. His golden rule:"},
+        {type:'highlight', value:"\"Anytime we see Claude do something incorrectly, we add it to CLAUDE.md so it doesn't repeat next time.\" The file is checked into git, shared by the whole team, and updated multiple times a week."},
+        {type:'text', value:"His core principles encoded in CLAUDE.md:"},
+        {type:'list', value:[
+          "Plan Mode Default — enter plan mode for ANY non-trivial task (3+ steps)",
+          "Subagent Strategy — use subagents liberally to keep main context clean",
+          "Self-Improvement Loop — after ANY correction, update tasks/lessons.md",
+          "Verification Before Done — never mark complete without proving it works",
+          "Minimal Changes — make every change as simple as possible, delete > add",
+          "Root Causes — no temporary fixes, no band-aids, staff engineer standards"
+        ]},
+        {type:'tip', value:"Boris runs 10-15 Claude sessions simultaneously. 5 in terminal tabs, 5-10 on the web, plus a few from his phone. Each gets its own git worktree to prevent collisions."}
+      ]
+    },
+    {
+      title: "Essential Slash Commands",
+      level: "beginner",
+      tags: ["commands","reference"],
+      content: [
+        {type:'text', value:"Built-in slash commands are your control panel. Memorize these:"},
+        {type:'table', headers:['Command','What It Does','Pro Tip'], rows:[
+          ['/init','Generate starter CLAUDE.md from project','Refine output — it tends to be bloated'],
+          ['/config','Settings: model, style, effort, features','Set output style to Concise for daily work'],
+          ['/model','Switch model mid-session','Warns about re-reading uncached history'],
+          ['/effort','Set thinking effort (low/medium/high)','Use low for renames, high for architecture'],
+          ['/compact','Summarize context to save tokens','Add focus: "/compact focus on API changes"'],
+          ['/clear','Reset context completely','Use between unrelated tasks'],
+          ['/cost','Show current session spending','Track burn rate before long tasks'],
+          ['/doctor','Diagnose issues with setup','Press f to have Claude fix reported issues'],
+          ['/review','Review current git changes','Built-in code review workflow'],
+          ['/powerup','Interactive feature tutorials','Learn new features with animated demos'],
+          ['/voice','Enable push-to-talk dictation','Hold Space to dictate. Ship code hands-free'],
+          ['/loop 5m','Recurring prompt on interval','Monitor deploys, CI pipelines, polls'],
+          ['/hooks','Interactive hook configuration','Visual editor for event-driven automation'],
+          ['/plugin','Browse & install plugins','Access the plugin marketplace'],
+          ['/resume','Resume a previous session','Ctrl+A shows all projects in picker']
+        ]}
+      ]
+    },
+    {
+      title: "Keyboard Shortcuts & Navigation",
+      level: "beginner",
+      tags: ["shortcuts","keyboard"],
+      content: [
+        {type:'table', headers:['Shortcut','Action'], rows:[
+          ['Esc','Interrupt current generation / cancel'],
+          ['Ctrl+C','Stop current operation'],
+          ['Tab','Accept autocomplete suggestion'],
+          ['Shift+Enter','New line in prompt (multiline)'],
+          ['Ctrl+L','Clear terminal display'],
+          ['Up/Down','Navigate command history'],
+          ['Ctrl+R','Search command history'],
+          ['Space (voice mode)','Push-to-talk'],
+          ['Ctrl+E','Jump to end of line']
+        ]},
+        {type:'tip', value:"Enable flicker-free rendering: export CLAUDE_CODE_NO_FLICKER=1 in your shell profile. Eliminates terminal flickering during streaming."}
+      ]
+    }
+  ],
+
+  architecture: [
+    {
+      title: "Context Window — The Invisible Constraint",
+      level: "intermediate",
+      tags: ["context","tokens","architecture"],
+      content: [
+        {type:'text', value:"Understanding the context window is the single most important architectural concept. Everything else flows from it."},
+        {type:'highlight', value:"A fresh session consumes ~20,000 tokens loading system prompt, tool definitions, and CLAUDE.md before you type anything. Quality degrades at 20-40% capacity. Auto-compaction fires at ~83.5% and is lossy — retaining only 20-30% of details."},
+        {type:'text', value:"The context window lifecycle:"},
+        {type:'list', value:[
+          "0-20% — Fresh zone. System prompt + CLAUDE.md loaded. Peak attention.",
+          "20-40% — Productive zone. Active work happening. Instructions well-followed.",
+          "40-60% — Caution zone. Earlier instructions getting less weight. /compact here.",
+          "60-83% — Danger zone. Compliance dropping. Context pollution likely.",
+          "83.5%+ — Auto-compaction fires. Lossy. You lose control of what survives.",
+          "Post-compact — ~20-30% detail retention. Plan and progress can be lost."
+        ]},
+        {type:'warning', value:"One developer lost three hours of refactoring work when compaction erased all knowledge of migration decisions mid-session. Always dump plans to files before compaction."},
+        {type:'tip', value:"Manual /compact at max 50% is the sweet spot. Use /clear to reset context mid-session when switching to a new task. Better yet: dump progress to a .md file, /clear, then load the file fresh."}
+      ]
+    },
+    {
+      title: "Model Selection Strategy",
+      level: "intermediate",
+      tags: ["models","opus","sonnet","haiku"],
+      content: [
+        {type:'text', value:"Claude Code supports multiple models. Choosing the right one per task is a cost and quality lever:"},
+        {type:'table', headers:['Model','Best For','Context','Notes'], rows:[
+          ['Opus 4.6','Architecture, complex debug, multi-step reasoning','1M tokens','Adaptive thinking. Use \"ultrathink\" keyword for max effort.'],
+          ['Sonnet 4.6','Daily coding, reviews, routine edits','1M tokens','Near-Opus quality. Default model. Great balance.'],
+          ['Haiku 4.5','Linting, simple CI, quick checks','200K tokens','Cheapest. Use --model haiku for simple tasks.']
+        ]},
+        {type:'code', lang:'bash', value:"# Switch model for a specific task\nclaude -p \"check for linting errors\" --model haiku\n\n# Limit spend\nclaude -p \"fix failing tests\" --max-budget-usd 2.00\n\n# Limit agentic turns\nclaude -p \"review this file\" --max-turns 3\n\n# Set effort permanently\n/effort high    # for architecture\n/effort low     # for simple edits"},
+        {type:'tip', value:"The keyword 'ultrathink' sets effort to high and triggers adaptive reasoning on Opus 4.6. Claude dynamically allocates thinking based on the problem. Use it for architecture decisions, tricky debugging, or multi-step reasoning."}
+      ]
+    },
+    {
+      title: "Tools System — What Claude Can Do",
+      level: "intermediate",
+      tags: ["tools","read","write","bash","edit"],
+      content: [
+        {type:'text', value:"Claude Code has built-in tools it uses to interact with your system:"},
+        {type:'list', value:[
+          "Read — Read file contents. Now works on files viewed via cat/sed without separate Read.",
+          "Write — Create or overwrite files. 60% faster diff computation on large files (April 2026).",
+          "Edit — Surgical edits to existing files. The precision tool.",
+          "Bash — Execute any shell command. Full terminal access.",
+          "Glob/Grep — Find files and search content across codebase.",
+          "WebFetch — Fetch web pages. Now strips <style>/<script> to save content budget.",
+          "WebSearch — Search the web for current information.",
+          "Task — Spawn subagents for delegated work.",
+          "Monitor — Stream events from background scripts (new April 2026).",
+          "EnterWorktree — Switch into git worktrees (new April 2026).",
+          "Computer Use — Open native apps, click UI, screenshot (research preview)."
+        ]},
+        {type:'tip', value:"Use @file mentions instead of letting Claude search. Direct file references save tokens and time vs. Glob/Grep traversal."}
+      ]
+    },
+    {
+      title: "The Advisor Pattern — Opus Quality at Sonnet Cost",
+      level: "advanced",
+      tags: ["advisor","cost","api","architecture"],
+      content: [
+        {type:'text', value:"The Advisor Tool (public beta, March 2026) pairs a fast executor model with a higher-intelligence advisor that provides strategic guidance mid-generation. You get close-to-Opus quality while the bulk of token generation happens at Sonnet rates."},
+        {type:'code', lang:'text', value:"Architecture:\n┌─────────────────────────────────────────┐\n│  Executor (Sonnet 4.6) — does the work  │\n│    ↕ consults periodically              │\n│  Advisor (Opus 4.6) — strategic brain   │\n└─────────────────────────────────────────┘\n\nResult: ~80% cost reduction vs pure Opus\n         ~95% quality retention"},
+        {type:'text', value:"Include the beta header advisor-tool-2026-03-01 in API requests. In Claude Code, this pattern emerges naturally when you use subagents with different model tiers."}
+      ]
+    },
+    {
+      title: "Managed Agents — Cloud-Native Agent Runtime",
+      level: "advanced",
+      tags: ["managed-agents","api","cloud"],
+      content: [
+        {type:'text', value:"Claude Managed Agents (public beta, April 2026) is a fully managed agent harness for running Claude as an autonomous agent with secure sandboxing, built-in tools, and server-sent event streaming."},
+        {type:'highlight', value:"Create agents, configure containers, and run sessions through the API. This is the infrastructure play — run Claude Code-like workflows in the cloud without managing any infrastructure."},
+        {type:'code', lang:'text', value:"Managed Agents Architecture:\n┌────────────────────────────────────┐\n│  Your App (API calls)              │\n│    → Create Agent                  │\n│    → Configure Container/Tools     │\n│    → Run Session (SSE streaming)   │\n│    → Agent executes autonomously   │\n│    → Results streamed back         │\n└────────────────────────────────────┘"},
+        {type:'text', value:"Requires managed-agents-2026-04-01 beta header. Combine with the ant CLI for YAML-based resource versioning."}
+      ]
+    }
+  ],
+
+  powertools: [
+    {
+      title: "Skills — On-Demand Knowledge Injection",
+      level: "intermediate",
+      tags: ["skills","SKILL.md","knowledge"],
+      content: [
+        {type:'text', value:"Skills are markdown files that extend Claude's knowledge on demand. Unlike CLAUDE.md which loads every session, skills load only when relevant. This keeps your context lean."},
+        {type:'code', lang:'text', value:".claude/skills/\n├── deploy/\n│   ├── SKILL.md          # Main instructions\n│   ├── reference.md      # Supporting docs\n│   └── scripts/          # Helper scripts\n├── code-review/\n│   └── SKILL.md\n└── api-conventions/\n    └── SKILL.md"},
+        {type:'text', value:"SKILL.md supports YAML frontmatter for control:"},
+        {type:'code', lang:'yaml', value:"---\nname: deploy\ndescription: Deploy app to production\nargument-hint: \"[environment]\"\nuser-invocable: true\ndisable-model-invocation: false  # true = manual only\ncontext: fork  # run in subagent\n---\n# Deploy: $ARGUMENTS\nDeploy the application to the $0 environment.\n1. Run test suite\n2. Build production bundle\n3. Deploy using deploy script\n4. Verify health check"},
+        {type:'highlight', value:"Skills can embed dynamic shell output with !`command` syntax. Claude runs it on invocation and only sees the result. Example: !`git status --short` injects current git state into the prompt."},
+        {type:'tip', value:"Use skills for specialized domain knowledge. Include scripts and libraries so Claude composes rather than reconstructs boilerplate. Measure skill usage with a PreToolUse hook to find popular or under-triggering skills."}
+      ]
+    },
+    {
+      title: "Hooks — Deterministic Automation",
+      level: "intermediate",
+      tags: ["hooks","automation","deterministic"],
+      content: [
+        {type:'text', value:"CLAUDE.md is advisory (~70% compliance). Hooks are deterministic (100%). They run scripts at specific lifecycle events with zero exceptions."},
+        {type:'table', headers:['Hook Event','When It Fires','Use Case'], rows:[
+          ['PreToolUse','Before any tool call','Block dangerous commands, validate inputs'],
+          ['PostToolUse','After tool completes','Auto-lint, auto-format, notify'],
+          ['PermissionRequest','On permission dialog','Auto-approve safe ops, deny risky ones'],
+          ['PermissionDenied','After auto-mode denial','Retry logic, fallback behavior'],
+          ['PreCompact','Before context compaction','Block compaction, save state first'],
+          ['Stop','End of Claude turn','Verify work, nudge continuation'],
+          ['SessionStart','Session begins','Load context, run setup scripts'],
+          ['Notification','Claude needs attention','Desktop/Slack notifications']
+        ]},
+        {type:'code', lang:'json', value:"// .claude/settings.json\n{\n  \"hooks\": {\n    \"PostToolUse\": [{\n      \"matcher\": \"Edit|Write\",\n      \"hooks\": [{\n        \"type\": \"command\",\n        \"command\": \"npx prettier --write $CLAUDE_FILE_PATH\"\n      }]\n    }],\n    \"PreToolUse\": [{\n      \"matcher\": \"Bash\",\n      \"hooks\": [{\n        \"type\": \"command\",\n        \"command\": \"echo $CLAUDE_TOOL_INPUT | grep -q 'rm -rf' && exit 2 || exit 0\"\n      }]\n    }]\n  }\n}"},
+        {type:'warning', value:"Never block file writes mid-plan with pre-action hooks. It breaks multi-step reasoning because Claude loses track of sequence. Let it finish writing, then validate through after-action hooks."},
+        {type:'tip', value:"New in April 2026: PreCompact hooks can block compaction by exiting code 2 or returning {\"decision\":\"block\"}. Save state before allowing compaction."}
+      ]
+    },
+    {
+      title: "Subagents — Context Isolation Engines",
+      level: "intermediate",
+      tags: ["subagents","task","parallel","delegation"],
+      content: [
+        {type:'text', value:"Subagents are isolated Claude instances spawned via the Task tool. They keep your main context clean by doing heavy work in separate context windows, then reporting back summaries."},
+        {type:'code', lang:'text', value:".claude/agents/\n├── code-reviewer/\n│   └── AGENT.md\n├── security-auditor/\n│   └── AGENT.md\n└── test-writer/\n    └── AGENT.md"},
+        {type:'code', lang:'yaml', value:"---\nname: security-auditor\ndescription: Deep security analysis of code changes\nmodel: opus\neffort: high\nmaxTurns: 20\nisolation: worktree\nskills:\n  - security-patterns\n  - owasp-top-10\n---\nYou are a senior security engineer.\nAnalyze all code changes for:\n- Injection vulnerabilities\n- Auth/authz issues\n- Data exposure risks\n- Dependency vulnerabilities"},
+        {type:'text', value:"Key subagent patterns:"},
+        {type:'list', value:[
+          "Explorer Agent — scans repos, gathers context, reports structure",
+          "Implementer Agent — writes code in isolated worktree",
+          "Reviewer Agent — reviews code with specific quality lens",
+          "Research Agent — web search + doc lookup, returns summary",
+          "QA Agent — runs tests, captures output, reports failures"
+        ]},
+        {type:'highlight', value:"Built-in subagent types: 'general-purpose', 'claude-code-guide' (for looking up Claude Code docs). Use @agent-name to invoke, or let Claude auto-spawn via Task tool."},
+        {type:'tip', value:"Have feature-specific subagents with skills (progressive disclosure) instead of general 'qa' or 'backend engineer' agents. Specificity = better output."}
+      ]
+    },
+    {
+      title: "Agent Teams — Multi-Agent Orchestration",
+      level: "advanced",
+      tags: ["agent-teams","swarm","orchestration","parallel"],
+      content: [
+        {type:'text', value:"Agent Teams (launched Feb 2026 with Opus 4.6) are multiple independent Claude sessions that coordinate, message each other, and divide work in parallel."},
+        {type:'highlight', value:"In Anthropic's own demo, 16 agents built a 100,000-line C compiler in Rust over two weeks. Total cost: ~$20,000 in tokens."},
+        {type:'text', value:"Key difference from subagents: subagents report back to parent (hub-and-spoke). Agent Teams can talk to each other directly (mesh network)."},
+        {type:'code', lang:'text', value:"Agent Team Architecture:\n┌──────────────────────────────────┐\n│         Lead Agent               │\n│    (orchestrates, delegates)     │\n├────┬────┬────┬────┬────┬────────┤\n│ A1 │ A2 │ A3 │ A4 │ A5 │ ...   │\n│    ↔    ↔    ↔    ↔    ↔        │\n│  (agents can message each other) │\n│  (self-assign from shared list)  │\n│  (challenge each other's work)   │\n└──────────────────────────────────┘"},
+        {type:'text', value:"Configuration is prompt-driven — describe roles and tasks, and the lead handles orchestration. Teammates inherit the lead's permissions and MCP connections."},
+        {type:'warning', value:"Agent teams consume significantly more tokens than single sessions. Use them only when parallel exploration and cross-checking genuinely help — not for simple sequential tasks."}
+      ]
+    },
+    {
+      title: "MCP — Model Context Protocol",
+      level: "intermediate",
+      tags: ["mcp","integrations","servers","external"],
+      content: [
+        {type:'text', value:"MCP servers connect Claude Code to external tools and services. They're the bridge between Claude and the rest of your development ecosystem."},
+        {type:'code', lang:'json', value:"// .mcp.json in project root\n{\n  \"mcpServers\": {\n    \"github\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@modelcontextprotocol/server-github\"],\n      \"env\": { \"GITHUB_TOKEN\": \"ghp_...\" }\n    },\n    \"postgres\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@modelcontextprotocol/server-postgres\"],\n      \"env\": { \"DATABASE_URL\": \"postgresql://...\" }\n    },\n    \"figma\": {\n      \"type\": \"url\",\n      \"url\": \"https://figma.mcp.server/sse\"\n    }\n  }\n}"},
+        {type:'text', value:"MCP supports dynamic tool loading — servers only load definitions when Claude needs them. New in April 2026: per-tool result-size overrides up to 500K characters via anthropic/maxResultSizeChars in tool metadata."},
+        {type:'tip', value:"Many MCP servers can be replaced by well-written skills. The advantage of skills: transparency — you can read the skill text and review for security. MCPs are more opaque. Use MCPs for live data connections; use skills for knowledge and workflows."},
+        {type:'text', value:"Essential MCP configuration flags:"},
+        {type:'code', lang:'bash', value:"# Strict mode — only use specified servers\nclaude --strict-mcp-config --mcp-config ./my-mcp.json\n\n# Non-blocking connections in headless mode\nMCP_CONNECTION_NONBLOCKING=true\n\n# Auto-defer tool definitions when >5% of context\nENABLE_TOOL_SEARCH=auto:5\n\n# Bounded connection timeout (5s max)\n# Default since April 2026"}
+      ]
+    },
+    {
+      title: "Plugins — The Distribution Layer",
+      level: "intermediate",
+      tags: ["plugins","marketplace","packages"],
+      content: [
+        {type:'text', value:"Plugins bundle skills, agents, hooks, MCP servers, and LSP servers into shareable packages distributed via marketplaces (Git repos)."},
+        {type:'code', lang:'text', value:"my-plugin/\n├── .claude-plugin/\n│   └── plugin.json        # Manifest\n├── skills/                 # Knowledge & workflows\n├── agents/                 # Subagent definitions\n├── commands/               # Slash commands\n├── output-styles/          # Custom output formatting\n├── monitors/               # Background monitors\n├── hooks/                  # Event handlers\n├── bin/                    # Executables added to PATH\n├── settings.json           # Default settings\n├── .mcp.json               # MCP server definitions\n└── .lsp.json               # LSP configurations"},
+        {type:'code', lang:'bash', value:"# Browse plugin marketplace\n/plugin\n\n# Add a marketplace\n/plugin marketplace add anthropic/claude-code-plugins\n\n# Install specific plugin\n/plugin install context7\n\n# From GitHub\n/plugin install https://github.com/org/plugin-name\n\n# List installed\n/plugins"},
+        {type:'text', value:"New April 2026: plugins support background monitors (auto-arm at session start), channels for push messages (Telegram, Discord, webhooks), and user config with sensitive keychain storage."}
+      ]
+    },
+    {
+      title: "Computer Use — GUI Automation",
+      level: "advanced",
+      tags: ["computer-use","gui","automation","screen"],
+      content: [
+        {type:'text', value:"Computer Use (research preview) lets Claude open native apps, click through UI, take screenshots, test changes, and fix what breaks — all from your terminal."},
+        {type:'text', value:"Enable via /mcp → find computer-use → toggle on. Then ask Claude to verify changes end-to-end."},
+        {type:'highlight', value:"This closes the loop on apps and tools where there's no API to call. Web apps already had verification loops; native iOS, macOS, and GUI-only apps didn't. Now they do."},
+        {type:'text', value:"Use cases: testing native app builds, verifying UI changes, automating form fills, end-to-end visual QA, interacting with tools that only have GUI interfaces."},
+        {type:'warning', value:"Still early — expect rough edges. Best for closing verification loops, not for primary development workflow."}
+      ]
+    }
+  ],
+
+  workflows: [
+    {
+      title: "The Planning Paradigm — Why 80% × 20 ≈ 1%",
+      level: "intermediate",
+      tags: ["planning","methodology","structure"],
+      content: [
+        {type:'text', value:"The math is brutal: if Claude makes the right call 80% of the time on any individual decision, and a typical feature involves 20 decisions, the probability of all correct: 0.8²⁰ ≈ 1%."},
+        {type:'highlight', value:"Anthropic's internal testing: unguided attempts succeed about 33% of the time. Planning collapses those 20 ambiguous decisions into a reviewed spec where each lands near 100%."},
+        {type:'text', value:"The planning workflow:"},
+        {type:'list', value:[
+          "1. Describe what you want at high level",
+          "2. Ask Claude to interview you first (it asks about edge cases you didn't consider)",
+          "3. Have Claude produce a detailed spec/plan",
+          "4. Review the plan — this is where YOU make the 20 decisions",
+          "5. Use a second Claude session to review the plan as a staff engineer",
+          "6. Execute with plan mode enabled",
+          "7. After each phase: test, verify, checkpoint"
+        ]},
+        {type:'tip', value:"Use /ultraplan for complex features — it creates a cloud-hosted planning session. Or simply say 'plan' or 'think' before execution prompts to engage plan mode."}
+      ]
+    },
+    {
+      title: "Multi-Session Parallel Workflows",
+      level: "advanced",
+      tags: ["parallel","worktrees","multi-session"],
+      content: [
+        {type:'text', value:"Running multiple Claude sessions in parallel is the single biggest productivity multiplier. Each session gets its own git worktree so changes don't collide."},
+        {type:'code', lang:'bash', value:"# Start Claude in a new worktree\nclaude -w feature-auth\n\n# Another worktree for different feature\nclaude -w feature-payments\n\n# Main session for coordination\nclaude\n\n# Switch into existing worktree (new April 2026)\n# EnterWorktree tool with path parameter"},
+        {type:'text', value:"Boris Cherny's workflow: 5 terminal tabs + 5-10 web sessions + phone sessions. Each isolated in its own worktree."},
+        {type:'tip', value:"Use tmux or a terminal multiplexer to manage multiple sessions. The claude-tmux community tool automates this. Claude-esp TUI streams hidden output (thinking, tool calls) to a separate terminal for monitoring."}
+      ]
+    },
+    {
+      title: "The Self-Improvement Loop",
+      level: "intermediate",
+      tags: ["lessons","improvement","learning"],
+      content: [
+        {type:'text', value:"This is the most powerful workflow pattern. After every correction, Claude writes a rule that prevents the same mistake:"},
+        {type:'code', lang:'text', value:"Your 6-Step Task Loop:\n1. Select task from task list\n2. Claude implements the task\n3. You review the output\n4. If wrong → correct Claude\n5. Claude updates tasks/lessons.md with new rule\n6. Rule prevents future repetition\n\nOver time: Claude literally teaches itself\nto be better at YOUR specific project."},
+        {type:'text', value:"Power prompts for this workflow:"},
+        {type:'list', value:[
+          "\"Knowing everything you know now, scrap this and implement the elegant solution\"",
+          "\"Grill me on these changes and don't make a PR until I pass your test\"",
+          "\"Prove to me this works\" — have Claude diff between main and branch",
+          "\"What would a staff engineer critique about this approach?\""
+        ]}
+      ]
+    },
+    {
+      title: "Agentic Cron Jobs & Background Tasks",
+      level: "advanced",
+      tags: ["cron","loop","proactive","scheduling","background"],
+      content: [
+        {type:'text', value:"Claude Code supports recurring automation through /loop (now also aliased as /proactive):"},
+        {type:'code', lang:'bash', value:"# Monitor deploy every 5 minutes\n/loop 5m check if the deploy succeeded and report back\n\n# Watch CI pipeline\n/loop 20m /review-pr 1234\n\n# Custom monitoring\n/loop 1h check server logs for errors and summarize\n\n# Interval supports: s, m, h, d units\n# Sessions are session-scoped, expire after 3 days"},
+        {type:'text', value:"For more sophisticated scheduling, combine with:"},
+        {type:'list', value:[
+          "Background monitors (plugins) — auto-arm at session start",
+          "Channels — MCP servers push messages into sessions (Telegram, Discord, webhooks)",
+          "Headless mode (-p flag) — scriptable from cron/CI/CD",
+          "Monitor tool — stream events from background scripts (new April 2026)"
+        ]},
+        {type:'code', lang:'bash', value:"# Headless mode for CI/CD integration\nclaude -p \"run tests and report failures\" --model haiku\n\n# Resume with deferred tool decisions\nclaude -p --resume <session-id>\n\n# Combine with system cron\n# crontab -e\n0 9 * * * claude -p \"morning standup summary\" --max-turns 5"}
+      ]
+    },
+    {
+      title: "The Context Handoff Pattern",
+      level: "advanced",
+      tags: ["context","handoff","session-management"],
+      content: [
+        {type:'text', value:"Instead of letting auto-compact destroy your context, control the narrative:"},
+        {type:'code', lang:'text', value:"The Context Handoff:\n1. Claude working on complex task\n2. At ~40-50% context: dump progress to file\n   \"Write current plan, progress, and decisions\n    to docs/session-state.md\"\n3. /clear to reset context\n4. Start fresh with: \"Read docs/session-state.md\n   and continue from where we left off\"\n\nThis is BETTER than /compact because:\n- You control exactly what survives\n- /compact condenses in memory but saves nothing\n- Zero information loss on YOUR terms"},
+        {type:'text', value:"For compaction, add standing instructions to CLAUDE.md:"},
+        {type:'code', lang:'markdown', value:"## Compaction Rules\nWhen compacting, ALWAYS preserve:\n- Full list of modified files\n- Current test status (pass/fail)\n- Architecture decisions made this session\n- The current step in the plan"},
+        {type:'tip', value:"New: PreCompact hooks can block compaction entirely. Use this to auto-save state to a file before allowing compaction to proceed."}
+      ]
+    },
+    {
+      title: "Software Engineering Automation Patterns",
+      level: "advanced",
+      tags: ["automation","CI","testing","deployment"],
+      content: [
+        {type:'text', value:"End-to-end development automation recipes:"},
+        {type:'code', lang:'text', value:"Pattern 1: Test-Driven Agent\n─────────────────────────────\n1. Write failing test first\n2. Claude implements to pass\n3. PostToolUse hook auto-runs test\n4. Feedback loops until green\n\nPattern 2: PR Review Pipeline\n─────────────────────────────\n1. /review triggers review skill\n2. Skill spawns security-auditor subagent\n3. Spawns performance-tester subagent\n4. Results aggregated, PR comment posted\n\nPattern 3: Deploy Guardian\n─────────────────────────────\n1. /deploy triggers deploy skill\n2. PreToolUse hook blocks prod without tests\n3. PostToolUse hook runs smoke tests\n4. /loop monitors health post-deploy\n\nPattern 4: Batch Refactor\n─────────────────────────────\n1. /batch migrate components to new pattern\n2. Claude processes files in parallel\n3. Each file: edit → lint → test\n4. Git commit per logical change"},
+        {type:'tip', value:"Use --max-budget-usd to set hard spending limits on automated workflows. Combine with --max-turns to prevent runaway agents."}
+      ]
+    }
+  ],
+
+  mastery: [
+    {
+      title: "Token Economics — Saving 60%+ on Costs",
+      level: "advanced",
+      tags: ["tokens","cost","optimization","budget"],
+      content: [
+        {type:'text', value:"Token optimization is a real discipline. Here's the hierarchy of cost levers:"},
+        {type:'list', value:[
+          "Model selection — Haiku for simple tasks is 10-20x cheaper than Opus",
+          "/effort low — reduces thinking tokens dramatically for simple tasks",
+          "Subagents — isolate verbose work from main context (test runs, log analysis)",
+          "@file mentions — direct references vs. letting Claude search/Glob",
+          "Skills over CLAUDE.md — on-demand loading vs. every-session loading",
+          "ENABLE_TOOL_SEARCH=auto:5 — auto-defer tool definitions when >5% of context",
+          "Disable unused MCP servers — each adds tool definitions to context",
+          "/compact proactively — before auto-compact wastes tokens on lossy compression",
+          "Brief mode — Claude gives shorter responses, retries plain text as structured",
+          "Focus mode — self-contained summaries (you only see final message)"
+        ]},
+        {type:'code', lang:'bash', value:"# Hard spending limit per task\nclaude -p \"fix failing tests\" --max-budget-usd 2.00\n\n# Use cheapest model for CI\nclaude -p \"lint check\" --model haiku --max-turns 3\n\n# Check session cost anytime\n/cost\n\n# The Advisor pattern: Opus quality at Sonnet cost\n# Use advisor-tool-2026-03-01 beta header"},
+        {type:'highlight', value:"The Advisor pattern can achieve ~80% cost reduction vs pure Opus while retaining ~95% quality. Pair Sonnet executor with Opus advisor for long-horizon agentic workloads."}
+      ]
+    },
+    {
+      title: "Context Engineering > Prompt Engineering",
+      level: "advanced",
+      tags: ["context","engineering","structure","2026"],
+      content: [
+        {type:'text', value:"In 2026, the structure around a task matters more than how cleverly the task is phrased. Context engineering has replaced prompt engineering as the real leverage point."},
+        {type:'highlight', value:"The gap between users who treat Claude as infrastructure and users who treat it as a chatbot is getting wider every month."},
+        {type:'text', value:"The five files worth building first:"},
+        {type:'list', value:[
+          "CLAUDE.md — who you are, how you work, project rules",
+          "Project context file — architecture decisions, tech stack, constraints",
+          "lessons.md — accumulated corrections and rules from past mistakes",
+          "Output style — tone, format, structure preferences",
+          "Domain skills — reusable workflows for your specific work"
+        ]},
+        {type:'text', value:"The mental model shift: you're not writing prompts anymore. You're building a context architecture that loads the right information at the right time, uses skills for progressive disclosure, and delegates to subagents for context isolation."}
+      ]
+    },
+    {
+      title: "Hidden Gems & Lesser-Known Features",
+      level: "advanced",
+      tags: ["hidden","gems","tips","tricks"],
+      content: [
+        {type:'text', value:"Features most people don't know about:"},
+        {type:'list', value:[
+          "/powerup — Interactive animated tutorials for new features, right in terminal",
+          "/buddy — Hatch a small creature that watches you code (April 1 easter egg, but it stuck)",
+          "/batch — Process multiple files in parallel with a single command",
+          "/team-onboarding — Auto-generate teammate ramp-up guide from your usage",
+          "/recap — Get context summary when returning to a session",
+          "claude-cli:// deep links — Accept multi-line prompts from other apps",
+          "Voice mode push-to-talk — Hold Space to dictate code changes",
+          "/proactive — Alias for /loop, sounds cooler",
+          "CLAUDE_CODE_PERFORCE_MODE — Fail on read-only files with p4 edit hint",
+          "Output styles — Custom in ~/.claude/output-styles/ (Concise, Technical, Explanatory)",
+          "Named subagents in @ mention typeahead — Type @ for agent suggestions",
+          "Stale worktree cleanup — Auto-removes worktrees whose PR was squash-merged",
+          "--debug \"api,hooks\" — Filter debug output by category",
+          "--debug-file /tmp/debug.log — Debug logs to file (keeps terminal clean)"
+        ]},
+        {type:'tip', value:"Settings.json for harness-enforced behavior is more reliable than CLAUDE.md rules. Example: attribution.commit: '' is deterministic — never adds Co-Authored-By. Don't put behavioral rules in CLAUDE.md that can be enforced structurally."}
+      ]
+    },
+    {
+      title: "Debugging Claude Code Itself",
+      level: "advanced",
+      tags: ["debug","troubleshoot","doctor"],
+      content: [
+        {type:'text', value:"When things go wrong, these are your diagnostic tools:"},
+        {type:'code', lang:'bash', value:"# Full debug output to stderr\nclaude --debug\n\n# Filter to specific categories\nclaude --debug \"api,hooks\"\n\n# Write debug logs to file\nclaude --debug-file /tmp/claude-debug.log\n\n# Health check and auto-fix\n/doctor\n# Press 'f' to have Claude fix reported issues\n\n# Check what Claude sees in context\n# (use logging proxy between CLI and API)\nANTHROPIC_BASE_URL=http://localhost:8080/proxy"},
+        {type:'text', value:"Common issues and fixes:"},
+        {type:'list', value:[
+          "MCP not connecting → Check /mcp, restart Claude, verify server config",
+          "Hooks not firing → Verify .claude/settings.json syntax, check event names",
+          "CLAUDE.md being ignored → File too long, or instructions not relevant to current task",
+          "Context degradation → /compact or /clear, start fresh session",
+          "Slow responses → Reduce effort, switch to Sonnet, reduce MCP servers",
+          "Rate limits → Message shows which limit and when it resets (April 2026 improvement)"
+        ]}
+      ]
+    },
+    {
+      title: "Security Hardening",
+      level: "advanced",
+      tags: ["security","sandbox","permissions"],
+      content: [
+        {type:'text', value:"Claude Code April 2026 has significantly improved security:"},
+        {type:'list', value:[
+          "PID namespace isolation — subprocess sandboxing on Linux",
+          "CLAUDE_CODE_SUBPROCESS_ENV_SCRUB — scrub environment variables from subprocesses",
+          "CLAUDE_CODE_SCRIPT_CAPS — limit per-session script invocations",
+          "disableSkillShellExecution — blocks inline shell from skills/commands/plugins",
+          "OS CA certificate store trust by default — enterprise TLS proxies work OOTB",
+          "PowerShell hardened permissions (preview)",
+          "Linux sandbox ships apply-seccomp helper in both npm and native builds",
+          "allowManagedHooksOnly — restrict to managed settings hooks only"
+        ]},
+        {type:'code', lang:'bash', value:"# Secure headless execution\nCLAUDE_CODE_SUBPROCESS_ENV_SCRUB=1 \\\nCLAUDE_CODE_SCRIPT_CAPS=10 \\\nclaude -p \"deploy to staging\" \\\n  --strict-mcp-config \\\n  --max-budget-usd 5.00"},
+        {type:'tip', value:"Route permission requests through an Opus hook — let it scan for attacks and auto-approve safe ones. Use PreToolUse hooks to block destructive patterns like 'rm -rf', 'DROP TABLE', or force-push."}
+      ]
+    },
+    {
+      title: "The ant CLI — API Power Tool",
+      level: "advanced",
+      tags: ["ant","cli","api","managed-agents"],
+      content: [
+        {type:'text', value:"The ant CLI (launched April 2026) is a command-line client for the Claude API with native Claude Code integration and YAML resource versioning."},
+        {type:'text', value:"Key capabilities:"},
+        {type:'list', value:[
+          "Faster API interaction from terminal",
+          "Native integration with Claude Code sessions",
+          "YAML-based versioning of API resources (prompts, configs)",
+          "Create and manage Managed Agents from CLI",
+          "Pipe data through Claude API in shell pipelines",
+          "Perfect for scripting complex multi-step API workflows"
+        ]},
+        {type:'text', value:"Combine with Managed Agents for cloud-native autonomous agent workflows — create agents, configure containers, run sessions, all from the command line."}
+      ]
+    }
+  ],
+
+  arsenal: [
+    {
+      title: "Must-Have Plugins & Skills",
+      level: "intermediate",
+      tags: ["plugins","skills","marketplace","community"],
+      content: [
+        {type:'text', value:"The community ecosystem is exploding. Essential installations:"},
+        {type:'table', headers:['Plugin/Skill','What It Does','Why You Need It'], rows:[
+          ['context7','Context-aware documentation lookup','Pulls relevant docs into context on demand'],
+          ['SuperClaude','Cognitive personas + dev methodologies','Introspection, Orchestration, specialized commands'],
+          ['interface-design','Design system generator & enforcer','Consistent UI across sessions, saves patterns'],
+          ['claudekit','20+ specialized subagents + auto-save','Oracle (GPT-5), code-reviewer, typescript-expert'],
+          ['Anthropic web-design','Official design skill','Micro-animations, polished UX output'],
+          ['skill-creator','Create/optimize/eval skills','Meta-skill for building better skills'],
+          ['security-audit','6-phase security audit with scoring','655 malicious skills tracked in threat DB']
+        ]},
+        {type:'text', value:"How to discover more:"},
+        {type:'code', lang:'bash', value:"# Browse official marketplace\n/plugin\n\n# Community curated list\n# github.com/hesreallyhim/awesome-claude-code\n\n# Install from any GitHub repo\n/plugin install https://github.com/user/plugin-name"}
+      ]
+    },
+    {
+      title: "Essential MCP Servers",
+      level: "intermediate",
+      tags: ["mcp","servers","integrations"],
+      content: [
+        {type:'text', value:"The most valuable MCP server connections:"},
+        {type:'table', headers:['MCP Server','Integration','Use Case'], rows:[
+          ['GitHub','PRs, issues, repos, actions','Full GitHub workflow from terminal'],
+          ['PostgreSQL/MySQL','Direct database access','Query, migrate, debug data issues'],
+          ['Figma','Design tokens, components, frames','Design-to-code, code-to-design'],
+          ['Slack','Channels, messages, threads','Team notifications, status updates'],
+          ['Linear/Jira','Issue tracking','Auto-create/update tickets from code changes'],
+          ['AWS','S3, Lambda, CloudFormation','Infrastructure management'],
+          ['Google Drive','Docs, Sheets','Read/write documentation'],
+          ['Playwright','Browser automation','E2E testing, web scraping'],
+          ['Docker','Container management','Build, deploy, monitor containers'],
+          ['Sentry','Error tracking','Debug production issues with context']
+        ]},
+        {type:'tip', value:"Start with the MCPs that match your daily workflow. Each active MCP adds tool definitions to context — disable unused ones. Many MCP use cases can be handled by skills with direct CLI tool calls (gh, aws, gcloud) for lower context cost."}
+      ]
+    },
+    {
+      title: "Community Tools & Extensions",
+      level: "intermediate",
+      tags: ["community","tools","ecosystem"],
+      content: [
+        {type:'text', value:"The ecosystem beyond official features:"},
+        {type:'list', value:[
+          "claude-esp — TUI that streams Claude's hidden output (thinking, tool calls, subagents) to separate terminal",
+          "claude-tmux — Manage multiple Claude sessions within tmux",
+          "Claudable — Open-source web builder leveraging local CLI agents",
+          "run-claude-docker — Isolated Docker container runner with auth forwarding",
+          "Rulesync — Convert configs between Claude Code and other AI agents",
+          "stt-mcp-server-linux — Push-to-talk speech transcription via local Docker MCP",
+          "Claude Code Driver — Headless orchestration framework",
+          "Verdent AI — Multiple autonomous agents in isolated Git worktrees"
+        ]},
+        {type:'text', value:"Alternative access methods:"},
+        {type:'list', value:[
+          "CLI terminal (primary)",
+          "VS Code extension",
+          "JetBrains plugin",
+          "Standalone desktop app (redesigned March 2026 — integrated terminal, side chat, diff viewer, rearrangeable panes)",
+          "Web app at claude.ai/code",
+          "iOS mobile app",
+          "Headless mode for CI/CD (-p flag)"
+        ]}
+      ]
+    },
+    {
+      title: "Environment Variables Reference",
+      level: "advanced",
+      tags: ["env","variables","config","reference"],
+      content: [
+        {type:'text', value:"Critical environment variables for power users:"},
+        {type:'table', headers:['Variable','Effect'], rows:[
+          ['CLAUDE_CODE_NO_FLICKER=1','Flicker-free alt-screen rendering'],
+          ['CLAUDE_CODE_SUBPROCESS_ENV_SCRUB','Scrub env vars from subprocesses'],
+          ['CLAUDE_CODE_SCRIPT_CAPS=N','Limit per-session script invocations'],
+          ['CLAUDE_CODE_PERFORCE_MODE','Fail on read-only files with p4 hint'],
+          ['CLAUDE_CODE_CERT_STORE=bundled','Use only bundled CAs (skip OS store)'],
+          ['ENABLE_TOOL_SEARCH=auto:5','Auto-defer tools when >5% of context'],
+          ['MCP_CONNECTION_NONBLOCKING=true','Skip MCP wait in headless mode'],
+          ['ANTHROPIC_BASE_URL','Custom API endpoint (proxy/debug)'],
+          ['OTEL_LOG_USER_PROMPTS','Log prompts in tracing spans'],
+          ['OTEL_LOG_TOOL_DETAILS','Log tool details in tracing'],
+          ['CLAUDE_CODE_ENABLE_AWAY_SUMMARY','Force recap on session return']
+        ]}
+      ]
+    },
+    {
+      title: "The Power User Checklist",
+      level: "advanced",
+      tags: ["checklist","setup","ultimate"],
+      content: [
+        {type:'text', value:"Your complete setup checklist. Do these once, benefit forever:"},
+        {type:'list', value:[
+          "☐ Run /init and trim CLAUDE.md to <200 lines of essential rules",
+          "☐ Create ~/.claude/CLAUDE.md for global personal preferences",
+          "☐ Set up CLAUDE.local.md for personal project overrides (gitignore it)",
+          "☐ Install SuperClaude or similar cognitive persona plugin",
+          "☐ Install context7 for documentation lookup",
+          "☐ Configure PostToolUse hook for auto-formatting (Prettier/Black)",
+          "☐ Configure PreToolUse hook to block destructive commands",
+          "☐ Create 3-5 skills for your most repeated workflows",
+          "☐ Set up at least 2 custom subagents (reviewer + implementer)",
+          "☐ Enable CLAUDE_CODE_NO_FLICKER=1 in shell profile",
+          "☐ Set up git worktrees for parallel session workflow",
+          "☐ Configure /effort defaults (high for architecture, low for edits)",
+          "☐ Create tasks/lessons.md for the self-improvement loop",
+          "☐ Set up output style in ~/.claude/output-styles/",
+          "☐ Connect essential MCP servers (GitHub, DB, Slack)",
+          "☐ Disable unused MCP servers to save context tokens",
+          "☐ Test /doctor and verify all checks pass",
+          "☐ Run /powerup to learn features you've missed",
+          "☐ Set --max-budget-usd limits for automated workflows",
+          "☐ Share CLAUDE.md with team via git for compounding value"
+        ]}
+      ]
+    }
+  ]
+};
+
+/* ═══════════════════════════════════════════════
+   COMPONENTS
+   ═══════════════════════════════════════════════ */
+
+function LevelBadge(props) {
+  var colors = {
+    beginner: {bg:'#22c55e15',border:'#22c55e40',text:'#22c55e'},
+    intermediate: {bg:'#3b82f615',border:'#3b82f640',text:'#3b82f6'},
+    advanced: {bg:'#f59e0b15',border:'#f59e0b40',text:'#f59e0b'}
+  };
+  var c = colors[props.level] || colors.beginner;
+  return React.createElement('span', {style:{
+    display:'inline-block',padding:'2px 8px',borderRadius:6,fontSize:10,fontWeight:600,
+    fontFamily:'JetBrains Mono',letterSpacing:'.5px',textTransform:'uppercase',
+    background:c.bg,border:'1px solid '+c.border,color:c.text
+  }}, props.level);
+}
+
+function Tag(props) {
+  return React.createElement('span', {style:{
+    display:'inline-block',padding:'1px 6px',borderRadius:4,fontSize:9,
+    fontFamily:'JetBrains Mono',background:'#ffffff06',color:'#5a6a82',
+    border:'1px solid #ffffff08'
+  }}, props.text);
+}
+
+function CodeBlock(props) {
+  return React.createElement('div', {style:{
+    background:'#060810',border:'1px solid #131a2a',borderRadius:10,
+    padding:14,overflow:'auto',marginTop:8,marginBottom:8,position:'relative'
+  }},
+    props.lang && React.createElement('div', {style:{
+      position:'absolute',top:6,right:8,fontSize:9,color:'#3a4a60',
+      fontFamily:'JetBrains Mono',textTransform:'uppercase',letterSpacing:1
+    }}, props.lang),
+    React.createElement('pre', {style:{
+      fontFamily:'JetBrains Mono',fontSize:12,lineHeight:1.6,color:'#c8d0dc',
+      whiteSpace:'pre-wrap',wordBreak:'break-word',margin:0
+    }}, props.code)
+  );
+}
+
+function ContentRenderer(props) {
+  var item = props.item;
+  if (item.type === 'text') {
+    return React.createElement('p', {style:{
+      fontSize:14,lineHeight:1.7,color:'#b8c4d4',marginBottom:10
+    }}, item.value);
+  }
+  if (item.type === 'code') {
+    return React.createElement(CodeBlock, {code:item.value, lang:item.lang});
+  }
+  if (item.type === 'highlight') {
+    return React.createElement('div', {style:{
+      background:'linear-gradient(135deg,#3b82f608,#8b5cf608)',
+      borderLeft:'3px solid #6366f1',borderRadius:'0 10px 10px 0',
+      padding:'12px 14px',marginTop:8,marginBottom:8
+    }},
+      React.createElement('p', {style:{fontSize:13,lineHeight:1.7,color:'#d4dce8',fontStyle:'italic'}}, item.value)
+    );
+  }
+  if (item.type === 'warning') {
+    return React.createElement('div', {style:{
+      background:'#f59e0b08',borderLeft:'3px solid #f59e0b60',
+      borderRadius:'0 10px 10px 0',padding:'12px 14px',marginTop:8,marginBottom:8
+    }},
+      React.createElement('p', {style:{fontSize:13,lineHeight:1.7,color:'#d4b870'}}, "⚠ " + item.value)
+    );
+  }
+  if (item.type === 'tip') {
+    return React.createElement('div', {style:{
+      background:'#22c55e08',borderLeft:'3px solid #22c55e60',
+      borderRadius:'0 10px 10px 0',padding:'12px 14px',marginTop:8,marginBottom:8
+    }},
+      React.createElement('p', {style:{fontSize:13,lineHeight:1.7,color:'#80c8a0'}}, "💡 " + item.value)
+    );
+  }
+  if (item.type === 'list') {
+    return React.createElement('ul', {style:{
+      paddingLeft:20,marginTop:6,marginBottom:10
+    }}, item.value.map(function(li, i) {
+      return React.createElement('li', {key:i, style:{
+        fontSize:13,lineHeight:1.8,color:'#a0b0c4',marginBottom:3
+      }}, li);
+    }));
+  }
+  if (item.type === 'table') {
+    return React.createElement('div', {style:{
+      overflow:'auto',marginTop:8,marginBottom:8,borderRadius:10,
+      border:'1px solid #131a2a'
+    }},
+      React.createElement('table', {style:{
+        width:'100%',borderCollapse:'collapse',fontSize:12,fontFamily:'Outfit'
+      }},
+        React.createElement('thead', null,
+          React.createElement('tr', null, item.headers.map(function(h, i) {
+            return React.createElement('th', {key:i, style:{
+              padding:'10px 12px',background:'#0a0e18',color:'#94a3b8',
+              fontWeight:600,textAlign:'left',borderBottom:'1px solid #131a2a',
+              fontSize:11,letterSpacing:'.3px',whiteSpace:'nowrap'
+            }}, h);
+          }))
+        ),
+        React.createElement('tbody', null, item.rows.map(function(row, ri) {
+          return React.createElement('tr', {key:ri}, row.map(function(cell, ci) {
+            return React.createElement('td', {key:ci, style:{
+              padding:'8px 12px',color:'#b0bccf',borderBottom:'1px solid #0d1220',
+              background: ri % 2 === 0 ? 'transparent' : '#060810',
+              fontSize:12,lineHeight:1.5
+            }}, cell);
+          }));
+        }))
+      )
+    );
+  }
+  return null;
+}
+
+function SectionCard(props) {
+  var section = props.section;
+  var isOpen = props.isOpen;
+  var onToggle = props.onToggle;
+  var idx = props.idx;
+
+  return React.createElement('div', {
+    style:{
+      background: isOpen ? '#0a0e18' : '#080a10',
+      border:'1px solid ' + (isOpen ? '#1a2440' : '#131a2a'),
+      borderRadius:14,marginBottom:8,overflow:'hidden',
+      transition:'all .3s ease',
+      animation:'fadeIn .3s ease both',
+      animationDelay: (idx * 0.03) + 's'
+    }
+  },
+    React.createElement('div', {
+      onClick: onToggle,
+      style:{
+        display:'flex',alignItems:'center',justifyContent:'space-between',
+        padding:'14px 16px',cursor:'pointer',userSelect:'none',
+        minHeight:48
+      }
+    },
+      React.createElement('div', {style:{display:'flex',alignItems:'center',gap:10,flex:1,minWidth:0}},
+        React.createElement('span', {style:{
+          fontSize:16,color: isOpen ? '#6366f1' : '#3a4a60',
+          transition:'all .3s',transform: isOpen ? 'rotate(90deg)' : 'rotate(0deg)',
+          display:'inline-block'
+        }}, '▸'),
+        React.createElement('span', {style:{
+          fontSize:14,fontWeight:600,color: isOpen ? '#e8ecf4' : '#94a3b8',
+          whiteSpace:'nowrap',overflow:'hidden',textOverflow:'ellipsis'
+        }}, section.title),
+        React.createElement(LevelBadge, {level: section.level})
+      ),
+      React.createElement('div', {style:{display:'flex',gap:4,flexShrink:0,marginLeft:8}},
+        section.tags.slice(0,2).map(function(tag, ti) {
+          return React.createElement(Tag, {key:ti, text:tag});
+        })
+      )
+    ),
+    isOpen && React.createElement('div', {style:{
+      padding:'0 16px 16px',borderTop:'1px solid #0d1220',paddingTop:12
+    }},
+      section.content.map(function(item, ci) {
+        return React.createElement(ContentRenderer, {key:ci, item:item});
+      })
+    )
+  );
+}
+
+function SearchBar(props) {
+  return React.createElement('div', {style:{
+    position:'relative',marginBottom:12
+  }},
+    React.createElement('input', {
+      type:'text',
+      value: props.value,
+      onChange: function(e) { props.onChange(e.target.value); },
+      placeholder: 'Search topics, commands, features...',
+      style:{
+        width:'100%',background:'#080a10',border:'1px solid #131a2a',
+        color:'#e8ecf4',borderRadius:10,padding:'12px 14px 12px 36px',
+        fontFamily:'Outfit',fontSize:14,outline:'none',
+        minHeight:44
+      }
+    }),
+    React.createElement('span', {style:{
+      position:'absolute',left:12,top:'50%',transform:'translateY(-50%)',
+      color:'#3a4a60',fontSize:14
+    }}, '⌕')
+  );
+}
+
+function ProgressIndicator(props) {
+  var sections = CONTENT[props.tab] || [];
+  var total = sections.length;
+  var opened = props.openCount;
+  var pct = total > 0 ? Math.round((opened / total) * 100) : 0;
+  
+  return React.createElement('div', {style:{
+    display:'flex',alignItems:'center',gap:8,marginBottom:12,padding:'0 2px'
+  }},
+    React.createElement('div', {style:{
+      flex:1,height:3,background:'#131a2a',borderRadius:2,overflow:'hidden'
+    }},
+      React.createElement('div', {style:{
+        width: pct + '%',height:'100%',borderRadius:2,
+        background:'linear-gradient(90deg,#3b82f6,#8b5cf6)',
+        transition:'width .5s ease'
+      }})
+    ),
+    React.createElement('span', {className:'M', style:{
+      fontSize:10,color:'#5a6a82'
+    }}, pct + '% explored')
+  );
+}
+
+/* ═══════════════════════════════════════════════
+   MAIN APP
+   ═══════════════════════════════════════════════ */
+
+function App() {
+  var _at = useState('foundation');
+  var activeTab = _at[0], setActiveTab = _at[1];
+  var _os = useState({});
+  var openSections = _os[0], setOpenSections = _os[1];
+  var _s = useState('');
+  var search = _s[0], setSearch = _s[1];
+  var _w = useState(window.innerWidth);
+  var ww = _w[0], setWW = _w[1];
+
+  useEffect(function() {
+    function handleResize() { setWW(window.innerWidth); }
+    window.addEventListener('resize', handleResize);
+    return function() { window.removeEventListener('resize', handleResize); };
+  }, []);
+
+  var desk = ww >= 900;
+
+  var toggleSection = useCallback(function(tabId, idx) {
+    setOpenSections(function(prev) {
+      var key = tabId + '-' + idx;
+      var next = Object.assign({}, prev);
+      next[key] = !next[key];
+      return next;
+    });
+  }, []);
+
+  var currentSections = CONTENT[activeTab] || [];
+  var filteredSections = search.trim() ? currentSections.filter(function(s) {
+    var q = search.toLowerCase();
+    return s.title.toLowerCase().includes(q) ||
+      s.tags.some(function(t) { return t.includes(q); }) ||
+      s.content.some(function(c) { return c.value && (typeof c.value === 'string') && c.value.toLowerCase().includes(q); });
+  }) : currentSections;
+
+  var openCount = currentSections.reduce(function(acc, _, i) {
+    return acc + (openSections[activeTab + '-' + i] ? 1 : 0);
+  }, 0);
+
+  var activeTabData = TABS.find(function(t) { return t.id === activeTab; });
+
+  // HEADER
+  var header = React.createElement('div', {style:{
+    padding: desk ? '24px 32px 16px' : '16px 16px 10px',
+    borderBottom:'1px solid #0d1220',
+    background:'linear-gradient(180deg,#080a1008,transparent)'
+  }},
+    React.createElement('div', {style:{
+      display:'flex',alignItems:'center',justifyContent:'space-between',
+      marginBottom:10
+    }},
+      React.createElement('div', null,
+        React.createElement('div', {style:{
+          display:'flex',alignItems:'center',gap:8,marginBottom:4
+        }},
+          React.createElement('div', {style:{
+            width:8,height:8,borderRadius:'50%',background:'#22c55e',
+            boxShadow:'0 0 6px #22c55e66',animation:'pulse 2s infinite'
+          }}),
+          React.createElement('span', {className:'M', style:{fontSize:10,color:'#5a6a82',letterSpacing:1}}, 'SYSTEM ACTIVE')
+        ),
+        React.createElement('h1', {className:'O', style:{
+          fontSize: desk ? 22 : 17,fontWeight:700,
+          background:'linear-gradient(135deg,#e8ecf4,#6366f1)',
+          WebkitBackgroundClip:'text',WebkitTextFillColor:'transparent',
+          letterSpacing:1
+        }}, 'CLAUDE CODE'),
+        React.createElement('div', {style:{
+          fontSize: desk ? 13 : 11,color:'#5a6a82',marginTop:2,fontWeight:400
+        }}, 'The Complete Mastery Guide — From Zero to Orchestrator')
+      ),
+      React.createElement('div', {style:{textAlign:'right'}},
+        React.createElement('div', {className:'M', style:{
+          fontSize:10,color:'#3a4a60',lineHeight:1.6
+        }}, 'v2.1.101 · APR 2026'),
+        React.createElement('div', {className:'M', style:{
+          fontSize:10,color:'#3a4a60'
+        }}, 'Opus 4.6 · 1M Context')
+      )
+    )
+  );
+
+  // TAB BAR (horizontal scroll on mobile)
+  var tabBar = React.createElement('div', {style:{
+    display:'flex',gap:4,padding: desk ? '0 32px 12px' : '0 12px 10px',
+    overflowX:'auto',WebkitOverflowScrolling:'touch',
+    scrollbarWidth:'none',msOverflowStyle:'none'
+  }},
+    TABS.map(function(tab) {
+      var isActive = tab.id === activeTab;
+      return React.createElement('button', {
+        key: tab.id,
+        onClick: function() { setActiveTab(tab.id); setSearch(''); },
+        style:{
+          display:'flex',alignItems:'center',gap:6,
+          padding:'8px 14px',borderRadius:10,border:'1px solid',
+          borderColor: isActive ? tab.color + '40' : '#131a2a',
+          background: isActive ? tab.color + '12' : 'transparent',
+          color: isActive ? tab.color : '#5a6a82',
+          fontFamily:'Outfit',fontSize: desk ? 13 : 11,fontWeight:isActive ? 600 : 400,
+          cursor:'pointer',whiteSpace:'nowrap',minHeight:36,
+          transition:'all .2s'
+        }
+      },
+        React.createElement('span', {style:{fontSize: desk ? 14 : 12}}, tab.icon),
+        tab.label
+      );
+    })
+  );
+
+  // CONTENT AREA
+  var content = React.createElement('div', {style:{
+    padding: desk ? '0 32px 100px' : '0 12px 80px'
+  }},
+    React.createElement(SearchBar, {value:search, onChange:setSearch}),
+    React.createElement(ProgressIndicator, {tab:activeTab, openCount:openCount}),
+    
+    React.createElement('div', {style:{
+      display:'flex',alignItems:'center',gap:8,marginBottom:14
+    }},
+      React.createElement('div', {style:{
+        width:4,height:20,borderRadius:2,
+        background: activeTabData ? activeTabData.color : '#3b82f6'
+      }}),
+      React.createElement('span', {className:'O', style:{
+        fontSize:13,fontWeight:600,color: activeTabData ? activeTabData.color : '#3b82f6',
+        letterSpacing:1
+      }}, (activeTabData ? activeTabData.label : '').toUpperCase()),
+      React.createElement('span', {className:'M', style:{
+        fontSize:10,color:'#3a4a60'
+      }}, filteredSections.length + ' topics')
+    ),
+
+    filteredSections.map(function(section, idx) {
+      var key = activeTab + '-' + currentSections.indexOf(section);
+      return React.createElement(SectionCard, {
+        key: key,
+        section: section,
+        isOpen: !!openSections[key],
+        onToggle: function() { toggleSection(activeTab, currentSections.indexOf(section)); },
+        idx: idx
+      });
+    }),
+
+    filteredSections.length === 0 && React.createElement('div', {style:{
+      textAlign:'center',padding:'40px 20px',color:'#3a4a60'
+    }},
+      React.createElement('div', {style:{fontSize:32,marginBottom:8}}, '⌕'),
+      React.createElement('div', {style:{fontSize:14}}, 'No results for "' + search + '"'),
+      React.createElement('div', {style:{fontSize:12,marginTop:4}}, 'Try different keywords or check another tab')
+    )
+  );
+
+  // LAYOUT
+  if (desk) {
+    return React.createElement('div', {style:{
+      maxWidth:960,margin:'0 auto',minHeight:'100vh'
+    }}, header, tabBar, content);
+  }
+
+  return React.createElement('div', {style:{
+    maxWidth:520,margin:'0 auto',minHeight:'100vh',minHeight:'100dvh'
+  }}, header, tabBar, content);
+}
+
+ReactDOM.render(React.createElement(App), document.getElementById('root'));
+</script>
+</body>
+</html>
